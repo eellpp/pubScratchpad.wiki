@@ -162,3 +162,125 @@ EmployeeDto{name='Charlie', salary=70000}
 ---
 
 In summary, Linq4j is a powerful library for querying collections and relational data in Java, providing a LINQ-like experience. It is particularly useful when working with Apache Calcite or when you need a more expressive query syntax than what the Java Stream API offers.
+
+
+## **Operations Possible in LINQ4J but Not in Java Stream API**
+Apache Calcite's **LINQ4J** (a Java version of .NET's LINQ) provides advanced query capabilities that **Java Stream API** lacks. LINQ4J is more **SQL-like**, supporting **relational-style operations**, whereas Java Streams are focused on **functional-style processing** of in-memory collections.
+
+Here are some **key operations that are available in LINQ4J but not in Java Streams**:
+
+---
+
+## **1️⃣ Query Execution with Deferred Evaluation**
+🔹 **LINQ4J Query is Composable & Translatable**  
+🔹 **Java Streams always execute immediately**  
+
+### **Example: Deferred Query Execution**
+```java
+Queryable<Employee> employees = new Linq4jQueryable<>(dataContext, EMPLOYEE_TABLE);
+
+// No execution yet (deferred)
+Queryable<Employee> filtered = employees.where(e -> e.salary > 50000);
+Queryable<Employee> sorted = filtered.orderBy(e -> e.name);
+
+// Execution happens when iterated
+for (Employee e : sorted) {
+    System.out.println(e.name);
+}
+```
+✅ **LINQ4J allows composing queries before execution**  
+❌ **Java Streams execute immediately (no query planning possible)**  
+
+---
+
+## **2️⃣ Joining Multiple Data Sources (SQL-Style `JOIN`)**
+🔹 **LINQ4J supports SQL-like `JOIN` operations**  
+🔹 **Java Streams do not have built-in join support**  
+
+### **Example: INNER JOIN in LINQ4J**
+```java
+Queryable<Employee> employees = ...;
+Queryable<Department> departments = ...;
+
+Queryable<Tuple2<Employee, Department>> joined = employees
+    .join(departments,
+          e -> e.departmentId, // Key from Employee
+          d -> d.id,           // Key from Department
+          (e, d) -> new Tuple2<>(e, d)); // Result tuple
+
+// Iterating the join result
+for (Tuple2<Employee, Department> tuple : joined) {
+    System.out.println(tuple.v1.name + " - " + tuple.v2.departmentName);
+}
+```
+✅ **LINQ4J allows relational-style joins**  
+❌ **Java Streams require manual nested loops for joins (inefficient)**  
+
+---
+
+## **3️⃣ Grouping with Aggregates (`GROUP BY` Equivalent)**
+🔹 **LINQ4J allows SQL-style `GROUP BY` with aggregation**  
+🔹 **Java Streams require workarounds like `Collectors.groupingBy()` but lack flexibility**  
+
+### **Example: Grouping with Aggregation**
+```java
+employees
+    .groupBy(e -> e.departmentId)  // Group by department
+    .select(g -> new DepartmentSalary(
+        g.key(), 
+        g.sum(e -> e.salary)))  // Aggregate sum of salaries
+    .forEach(ds -> System.out.println(ds.departmentId + " - " + ds.totalSalary));
+```
+✅ **LINQ4J natively supports `GROUP BY` with multiple aggregates**  
+❌ **Java Streams need workarounds with collectors (`Collectors.groupingBy`)**  
+
+---
+
+## **4️⃣ Query Translation to SQL (Using Calcite)**
+🔹 **LINQ4J queries can be converted into SQL**  
+🔹 **Java Streams cannot be translated to SQL**  
+
+### **Example: Converting LINQ4J Query to SQL**
+```java
+String sql = RelOptUtil.toString(EnumerableInterpretable.toRel(myLinqQuery));
+System.out.println(sql);
+```
+✅ **LINQ4J queries can be executed on databases (SQL translation)**  
+❌ **Java Streams only work in-memory (no SQL support)**  
+
+---
+
+## **5️⃣ Set Operations (`UNION`, `INTERSECT`, `EXCEPT`)**
+🔹 **LINQ4J supports relational-style set operations**  
+🔹 **Java Streams require manual merging and filtering**  
+
+### **Example: UNION (Combining Two Queries)**
+```java
+Queryable<Employee> set1 = ...;
+Queryable<Employee> set2 = ...;
+
+Queryable<Employee> unionQuery = set1.union(set2);
+```
+✅ **LINQ4J supports `UNION`, `INTERSECT`, and `EXCEPT`**  
+❌ **Java Streams require manual filtering (`concat()` is not the same as `UNION DISTINCT`)**  
+
+---
+
+## **🚀 Summary: LINQ4J vs. Java Streams**
+| Feature | **LINQ4J** | **Java Stream API** |
+|---------|-----------|----------------|
+| **Deferred Execution** | ✅ Yes | ❌ No (executes immediately) |
+| **Joins (`JOIN` equivalent)** | ✅ Yes | ❌ No (requires manual loops) |
+| **Grouping with Aggregation (`GROUP BY` equivalent)** | ✅ Yes | ❌ Limited (only `Collectors.groupingBy`) |
+| **SQL Translation** | ✅ Yes | ❌ No |
+| **Set Operations (`UNION`, `INTERSECT`, `EXCEPT`)** | ✅ Yes | ❌ No |
+
+---
+
+### **🎯 When Should You Use LINQ4J Instead of Java Streams?**
+- When working with **relational-style data**.
+- When needing **SQL-like joins, grouping, and filtering**.
+- When integrating with **Apache Calcite** for **query optimization**.
+- When wanting **deferred execution and query composition**.
+
+Would you like a performance comparison between LINQ4J and Java Streams for a specific use case? 🚀
