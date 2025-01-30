@@ -91,4 +91,21 @@ In Apache Calcite, the `Properties` object is used to configure various aspects 
 These properties can be set in the `Properties` object passed to Calcite's configuration methods, such as when creating a `SqlParser` or `FrameworkConfig`. The exact set of properties you need to set will depend on your specific use case and requirements.
 
 
+## Adapters
+Apache Calcite provides ready-made [adapters](https://calcite.apache.org/docs/adapter.html) to integrate with third-party data sources, including [Cassandra](https://www.baeldung.com/cassandra-with-java), [Elasticsearch](https://www.baeldung.com/elasticsearch-java), [MongoDB](https://www.baeldung.com/java-mongodb), to name a few
+
+The Apache Calcite adapters provide classes, such as [ElasticsearchSchemaFactory](https://calcite.apache.org/javadocAggregate/org/apache/calcite/adapter/elasticsearch/ElasticsearchSchemaFactory.html), [MongoSchemaFactory](https://calcite.apache.org/javadocAggregate/org/apache/calcite/adapter/mongodb/MongoSchemaFactory.html), [FileSchemaFactory](https://calcite.apache.org/javadocAggregate/org/apache/calcite/adapter/file/FileSchemaFactory.html), implementing the interface [SchemaFactory](https://calcite.apache.org/javadocAggregate/org/apache/calcite/schema/SchemaFactory.html). The SchemaFactory helps connect the underlying data sources in a unified manner by creating a virtual [Schema](https://calcite.apache.org/javadocAggregate/org/apache/calcite/schema/Schema.html) defined in a [JSON/YAML model file](https://calcite.apache.org/docs/model.html).
+
+
+### Custom Adapters
+
+Calcite allows you to create custom table adapters to read data from various sources. You can implement a custom adapter that reads CSV files from S3 using the AWS SDK for Java.
+
+Steps:
+Use the AWS SDK for Java (aws-java-sdk-s3) to interact with S3 and read the CSV file.
+Implement a TableFactory or Table interface in Calcite to expose the CSV data as a table.
+Parse the CSV file and convert it into Calcite's relational data model (e.g., Enumerable or ScannableTable).
+
+
+
 Connection connection = DriverManager.getConnection("jdbc:calcite:",info);
