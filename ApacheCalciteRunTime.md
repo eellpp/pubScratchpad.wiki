@@ -152,4 +152,5 @@ while (rs.next()) {
 ✅ **Great for embedding SQL-like querying in applications without a real database.**  
 
 
-## PreCompiled Query Approach 
+
+
