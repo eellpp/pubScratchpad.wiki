@@ -133,5 +133,3 @@ System.out.println(result);
 - **If you need quick execution** without much setup → Use `EnumerableInterpretable.toEnumerable()`.
 - **For better performance and repeated queries** → Use `EnumerableCompiler.compile()`.
 - **For very complex expressions** (calculations, transformations) → Use `JaninoRexCompiler`.
-
-Would you like a real-world example to test and compare these methods? 🚀
