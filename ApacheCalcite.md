@@ -1,4 +1,19 @@
-ApacheCalcite
+ApacheCalcite contains many of the pieces that comprise a typical database management system, except :   
+- no storage of data, 
+- no algorithms to process data, 
+- no repository for storing metadata.
+
+**Tutorial** : https://calcite.apache.org/docs/tutorial.html
+
+
+**Calcite can handle various data formats**.  
+- in memory
+- JDBC
+- custom adapters can be added for other data formats. An adapter creates tables from data sources
+
+
+**Calcite provides optimisers for better query plan**.  
+You can write optimizer rules allow you to register new operators (such as a better join algorithm), and allow Calcite to optimize how queries are translated to operators. Calcite will combine your rules and operators with built-in rules and operators, apply cost-based optimization, and generate an efficient plan.
 
 
 ## Properties 
