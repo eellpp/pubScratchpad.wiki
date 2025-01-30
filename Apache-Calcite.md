@@ -1,1 +1,1 @@
-Home
+go to [home](home)
