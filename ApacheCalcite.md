@@ -325,5 +325,54 @@ For better performance, Calcite can **compile** queries into bytecode instead of
 ### Summary
 Calcite's relational data model is a powerful and flexible framework for representing and manipulating data using relational algebra. It forms the foundation for Calcite's SQL processing, optimization, and execution capabilities, enabling it to handle complex queries across diverse data sources.
 
+## Lazy Data Fetch
+Calcite accesses **physical data only at execution time**, specifically when **iterating over the `Enumerable<Object[]>`**. This means that data access happens **lazily**, not during query compilation or optimization.
+
+### **Step-by-Step Breakdown**
+1. **SQL Parsing, Validation, and Conversion to Relational Plan (`RelNode`)**  
+   - No data access occurs at this stage.
+   - The SQL is transformed into an abstract relational algebra representation.
+
+2. **Optimization (Logical & Physical Plan Generation)**
+   - Still **no actual data access**.
+   - The optimizer applies rule-based and cost-based transformations.
+
+3. **Execution: Generating `Enumerable<Object[]>`**
+   - If using **`EnumerableInterpretable.toEnumerable()`**, execution is still **lazy**.
+   - The query is **converted into an iterable execution plan** but doesn’t fetch data yet.
+
+4. **Accessing Data During Enumeration (`for-each` loop)**
+   - **Physical data is accessed when iteration starts**:
+     ```java
+     for (Object[] row : compiledQuery) { 
+         System.out.println(Arrays.toString(row)); 
+     }
+     ```
+   - This triggers the **underlying data access layer** (e.g., JDBC, file system, in-memory storage).
+   - Data is read row-by-row, processed, and returned.
+
+### **When Exactly Does Calcite Access Data?**
+✅ **Only when `next()` is called on the `Enumerable<Object[]>` iterator.**  
+- This means data is **retrieved on demand**, not all at once.
+
+### **Example: Lazy Data Fetching**
+If you have a **large dataset**, Calcite does **not load all records into memory**. Instead, it processes them **as needed**:
+
+```java
+Enumerable<Object[]> result = EnumerableInterpretable.toEnumerable(optimizedPlan);
+Iterator<Object[]> iterator = result.iterator();
+
+while (iterator.hasNext()) {  // Data is accessed lazily here
+    Object[] row = iterator.next();
+    System.out.println(Arrays.toString(row));
+}
+```
+
+### **Key Takeaways**
+🔹 **Data is not accessed at query compilation time.**  
+🔹 **Data access begins when you iterate over `Enumerable<Object[]>`.**  
+🔹 **Execution is lazy, fetching only the required rows on demand.**  
+🔹 **This minimizes memory usage for large datasets.**  
+
 
 Connection connection = DriverManager.getConnection("jdbc:calcite:",info);
