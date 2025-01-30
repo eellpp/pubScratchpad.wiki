@@ -255,6 +255,63 @@ Calcite's relational data model revolves around the following key concepts:
    }
    ```
 
+The line:
+
+```java
+Enumerable<Object[]> result = EnumerableInterpretable.toEnumerable(optimizedPlan);
+```
+
+is performing the final step of query execution in **Apache Calcite**, where a relational algebra plan (`optimizedPlan`) is being converted into an **executable enumerable result set**.
+
+##### Breakdown of What's Happening:
+1. **`optimizedPlan` is a `RelNode` (Relational Expression)**  
+   - Before this step, a SQL query is parsed, validated, and converted into a **relational expression** (`RelNode`).
+   - The `RelNode` (`optimizedPlan`) has already been optimized by Calcite’s **query optimizer**.
+
+2. **`EnumerableInterpretable.toEnumerable(...)` Interprets the Relational Plan**  
+   - `EnumerableInterpretable` is a Calcite utility that converts a **logical relational expression (`RelNode`) into an executable `Enumerable<Object[]>`**.
+   - This means Calcite is **interpreting** the query plan rather than compiling it into a more optimized execution plan.
+
+3. **`Enumerable<Object[]>` is the Final Executable Result Set**  
+   - `Enumerable` (from **Calcite’s LINQ-like API**) represents an **iterable sequence** of results.
+   - Each row in the result set is represented as an `Object[]` (an array of objects), where:
+     - Each element in the `Object[]` array corresponds to a **column value** in that row.
+
+##### Equivalent Execution Flow:
+If we compare this to a traditional database:
+- **SQL Query → Logical Plan (`RelNode`) → Optimized Plan (`RelNode`) → Execution Plan (`Enumerable<Object[]>`) → Results.**
+
+##### Example:
+Let's say we have a table **employees** with columns (`id`, `name`, `salary`). If we execute:
+
+```sql
+SELECT id, name FROM employees;
+```
+
+The following happens in Calcite:
+1. **SQL is parsed** → Converted into a `SqlNode`.
+2. **SQL is validated** → Checked against schema definitions.
+3. **SQL is converted into a relational plan** (`RelNode`).
+4. **Optimization is applied** (logical to physical plan transformation).
+5. **Execution happens via `EnumerableInterpretable.toEnumerable(optimizedPlan)`**, returning:
+
+```java
+Enumerable<Object[]> result = EnumerableInterpretable.toEnumerable(optimizedPlan);
+```
+
+The resulting `Enumerable<Object[]>` could produce rows like:
+
+```java
+[ [1, "Alice"], [2, "Bob"], [3, "Charlie"] ]
+```
+
+##### When to Use `EnumerableInterpretable.toEnumerable(...)`?
+- When you want to **execute** an optimized relational algebra plan **without compiling it** into Java bytecode.
+- Useful in scenarios like **interactive query execution** where an immediate result is needed without JIT (Just-In-Time) compilation overhead.
+
+##### Alternative:
+For better performance, Calcite can **compile** queries into bytecode instead of interpreting them, using `EnumerableCompiler`. But for many use cases, `EnumerableInterpretable` is sufficient.
+
 ---
 
 ### 5. **Advantages of Calcite's Relational Data Model**
