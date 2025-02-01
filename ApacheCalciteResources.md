@@ -13,3 +13,7 @@ The project has three modules:
 indexer, containing the necessary code to populate some sample dataset(s) into Lucene to demonstrate the capabilities of the query processor;
 solution, containing the material of the tutorial fully implemented along with a few unit tests ensuring the correctness of the code;
 template, containing only the skeleton and documentation of selected classes, which the attendees can use to follow the real-time implementation of the Lucene query processor.
+
+
+## [REPO] Calcite Demo repo
+https://github.com/gerardnico/calcite/tree/master
