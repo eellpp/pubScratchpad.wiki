@@ -16,7 +16,7 @@ ApacheCalcite contains many of the pieces that comprise a typical database manag
 You can write optimizer rules allow you to register new operators (such as a better join algorithm), and allow Calcite to optimize how queries are translated to operators. Calcite will combine your rules and operators with built-in rules and operators, apply cost-based optimization, and generate an efficient plan.
 
 
-## Properties 
+# Properties 
 ```java
 Properties info = new Properties();
 info.setProperty("lex", "JAVA");
@@ -106,13 +106,13 @@ In Apache Calcite, the `Properties` object is used to configure various aspects 
 These properties can be set in the `Properties` object passed to Calcite's configuration methods, such as when creating a `SqlParser` or `FrameworkConfig`. The exact set of properties you need to set will depend on your specific use case and requirements.
 
 
-## Adapters
+# Adapters
 Apache Calcite provides ready-made [adapters](https://calcite.apache.org/docs/adapter.html) to integrate with third-party data sources, including [Cassandra](https://www.baeldung.com/cassandra-with-java), [Elasticsearch](https://www.baeldung.com/elasticsearch-java), [MongoDB](https://www.baeldung.com/java-mongodb), to name a few
 
 The Apache Calcite adapters provide classes, such as [ElasticsearchSchemaFactory](https://calcite.apache.org/javadocAggregate/org/apache/calcite/adapter/elasticsearch/ElasticsearchSchemaFactory.html), [MongoSchemaFactory](https://calcite.apache.org/javadocAggregate/org/apache/calcite/adapter/mongodb/MongoSchemaFactory.html), [FileSchemaFactory](https://calcite.apache.org/javadocAggregate/org/apache/calcite/adapter/file/FileSchemaFactory.html), implementing the interface [SchemaFactory](https://calcite.apache.org/javadocAggregate/org/apache/calcite/schema/SchemaFactory.html). The SchemaFactory helps connect the underlying data sources in a unified manner by creating a virtual [Schema](https://calcite.apache.org/javadocAggregate/org/apache/calcite/schema/Schema.html) defined in a [JSON/YAML model file](https://calcite.apache.org/docs/model.html).
 
 
-### Custom Adapters
+#### Custom Adapters
 
 Calcite allows you to create custom table adapters to read data from various sources. You can implement a custom adapter that reads CSV files from S3 using the AWS SDK for Java.
 
@@ -122,13 +122,13 @@ Implement a TableFactory or Table interface in Calcite to expose the CSV data as
 Parse the CSV file and convert it into Calcite's relational data model (e.g., Enumerable or ScannableTable).
 
 
-## Relational data model
+# Relational data model
 
 Apache Calcite's **relational data model** is at the core of its functionality, enabling it to process SQL queries and perform optimizations. The relational data model in Calcite is based on the principles of relational algebra, which provides a mathematical foundation for representing and manipulating data in tables (relations). Here's a detailed explanation of Calcite's relational data model:
 
 ---
 
-### 1. **Core Concepts**
+# 1. **Core Concepts**
 Calcite's relational data model revolves around the following key concepts:
 
 #### a. **Relational Algebra**
@@ -152,7 +152,7 @@ Calcite's relational data model revolves around the following key concepts:
 
 ---
 
-### 2. **Key Components of the Relational Data Model**
+# 2. **Key Components of the Relational Data Model**
 
 #### a. **Table (Relation)**
    - A table is a collection of rows and columns, where each row represents a record and each column represents an attribute.
@@ -197,7 +197,7 @@ Calcite's relational data model revolves around the following key concepts:
 
 ---
 
-### 3. **Query Processing in Calcite**
+# 3. **Query Processing in Calcite**
 
 #### a. **Logical Plan**
    - When a SQL query is parsed, Calcite converts it into a **logical plan** (a tree of `RelNode` expressions).
@@ -232,7 +232,7 @@ Calcite's relational data model revolves around the following key concepts:
 
 ---
 
-### 4. **Example: Relational Data Model in Action**
+# 4. **Example: Relational Data Model in Action**
 
 #### a. Define a Schema
    ```java
@@ -329,7 +329,7 @@ For better performance, Calcite can **compile** queries into bytecode instead of
 
 ---
 
-### 5. **Advantages of Calcite's Relational Data Model**
+# 5. **Advantages of Calcite's Relational Data Model**
 - **Flexibility**: Can represent data from diverse sources (e.g., databases, files, streams).
 - **Extensibility**: Supports custom operators, data types, and optimizations.
 - **Optimization**: Provides a rich set of optimization rules for efficient query execution.
@@ -337,13 +337,11 @@ For better performance, Calcite can **compile** queries into bytecode instead of
 
 ---
 
-### Summary
-Calcite's relational data model is a powerful and flexible framework for representing and manipulating data using relational algebra. It forms the foundation for Calcite's SQL processing, optimization, and execution capabilities, enabling it to handle complex queries across diverse data sources.
 
-## Lazy Data Fetch
+# Lazy Data Fetch
 Calcite accesses **physical data only at execution time**, specifically when **iterating over the `Enumerable<Object[]>`**. This means that data access happens **lazily**, not during query compilation or optimization.
 
-### **Step-by-Step Breakdown**
+#### **Step-by-Step Breakdown**
 1. **SQL Parsing, Validation, and Conversion to Relational Plan (`RelNode`)**  
    - No data access occurs at this stage.
    - The SQL is transformed into an abstract relational algebra representation.
@@ -366,11 +364,11 @@ Calcite accesses **physical data only at execution time**, specifically when **i
    - This triggers the **underlying data access layer** (e.g., JDBC, file system, in-memory storage).
    - Data is read row-by-row, processed, and returned.
 
-### **When Exactly Does Calcite Access Data?**
+#### **When Exactly Does Calcite Access Data?**
 ✅ **Only when `next()` is called on the `Enumerable<Object[]>` iterator.**  
 - This means data is **retrieved on demand**, not all at once.
 
-### **Example: Lazy Data Fetching**
+#### **Example: Lazy Data Fetching**
 If you have a **large dataset**, Calcite does **not load all records into memory**. Instead, it processes them **as needed**:
 
 ```java
@@ -383,11 +381,10 @@ while (iterator.hasNext()) {  // Data is accessed lazily here
 }
 ```
 
-### **Key Takeaways**
+#### **Key Takeaways**
 🔹 **Data is not accessed at query compilation time.**  
 🔹 **Data access begins when you iterate over `Enumerable<Object[]>`.**  
 🔹 **Execution is lazy, fetching only the required rows on demand.**  
 🔹 **This minimizes memory usage for large datasets.**  
 
 
-Connection connection = DriverManager.getConnection("jdbc:calcite:",info);
