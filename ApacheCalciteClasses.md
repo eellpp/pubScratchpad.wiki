@@ -1,5 +1,7 @@
 https://calcite.apache.org/javadocAggregate/index.html
 
+https://calcite.apache.org/javadocAggregate/overview-tree.html
+
 Some Important Classes 
 
 - [org.apache.calcite](https://calcite.apache.org/javadocAggregate/org/apache/calcite/package-summary.html)
@@ -53,7 +55,6 @@ System.out.println(RelOptUtil.toString(relNode));
 - When you want to use **Calcite’s optimizer** to transform queries.
 - When you need a **custom relational algebra transformation** with `RelBuilder`.
 
-Let me know if you need more details on how to configure or use specific features! 🚀
 
 ## ScannableTable Interface
 
