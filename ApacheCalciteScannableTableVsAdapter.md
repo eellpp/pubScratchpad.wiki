@@ -21,7 +21,11 @@ Adapter and Custom Table are often used interchangeably in Calcite, but they ser
 ---
 
 
-Example a custom adapter can be written to read all the files from a directory and expose it as tables . 
+Examples 
+1) A custom adapter can be written to read all the files from a directory and expose it as tables . 
+2) You can implement a custom adapter that reads CSV files from S3 using the AWS SDK for Java.
+Steps: Use the AWS SDK for Java (aws-java-sdk-s3) to interact with S3 and read the CSV file. Implement a TableFactory or Table interface in Calcite to expose the CSV data as a table. Parse the CSV file and convert it into Calcite's relational data model (e.g., Enumerable or ScannableTable).
+
 
 ---
 
