@@ -22,7 +22,7 @@ for (Object[] row : result) {
 
 ---
 
-# ** How Does the `Enumerable` Runtime Work?**
+# **How Does the `Enumerable` Runtime Work?**
 Calcite **translates SQL queries into Java-based `Enumerable` expressions**, which are then **executed dynamically**.
 
 #### **Execution Flow**
