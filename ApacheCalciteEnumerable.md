@@ -172,8 +172,10 @@ public class EnumerableAdapterExample {
 
 ---
 
-#### **Conclusion**
+#### **Conclusion** 
+
 The Enumerable Adapter is a key component of Calcite that provides a fallback mechanism for query execution. It is particularly useful for testing, prototyping, and working with small datasets. However, for production use cases with large datasets, it is recommended to use adapters that can push down queries to external data sources for better performance and scalability.
+
 ------
 
 # Enumerable Interface 
