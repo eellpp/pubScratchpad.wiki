@@ -19,3 +19,8 @@ template, containing only the skeleton and documentation of selected classes, wh
 https://github.com/gerardnico/calcite/tree/master. 
 
 https://datacadamia.com/db/calcite/start
+
+
+### Using calcite to query data from rest api and then create tables on them and query them 
+https://github.com/gitcloned/CalciteRestAPIExample/tree/master
+https://ashishjain-ash.medium.com/how-to-create-a-jdbc-driver-over-rest-apis-1571ab156e6a
