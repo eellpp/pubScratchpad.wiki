@@ -1,4 +1,10 @@
-## **1️⃣ What is `Enumerable` in Calcite?**
+[Enumerable Interface](https://github.com/apache/calcite/blob/main/linq4j/src/main/java/org/apache/calcite/linq4j/Enumerable.java)
+
+Exposes the enumerator, which supports a simple iteration over a collection
+
+>> public interface Enumerable<T> extends RawEnumerable<T>, Iterable<T>, ExtendedEnumerable<T>
+
+
 - `Enumerable<T>` is **Calcite's equivalent of a relational iterator**, inspired by .NET's **LINQ Enumerable**.
 - It allows **row-by-row or batch execution** of relational queries.
 - It is **fully in-memory**, meaning it operates on Java collections instead of a database.
@@ -11,15 +17,15 @@ for (Object[] row : result) {
     System.out.println(Arrays.toString(row));
 }
 ```
-🔹 **Here, `result` is an `Enumerable` that executes the query in memory, without a database.**  
-🔹 **Each row is represented as an `Object[]`, just like a SQL row.**
+- **Here, `result` is an `Enumerable` that executes the query in memory, without a database.**  
+- **Each row is represented as an `Object[]`, just like a SQL row.**
 
 ---
 
-## **2️⃣ How Does the `Enumerable` Runtime Work?**
+# ** How Does the `Enumerable` Runtime Work?**
 Calcite **translates SQL queries into Java-based `Enumerable` expressions**, which are then **executed dynamically**.
 
-### **Execution Flow**
+#### **Execution Flow**
 1️⃣ **SQL Parsing & Logical Plan Generation**  
    - SQL query is converted into a **RelNode (Relational Algebra Expression).**  
    - No actual data is accessed yet.
@@ -34,23 +40,23 @@ Calcite **translates SQL queries into Java-based `Enumerable` expressions**, whi
 
 ---
 
-## **3️⃣ What Does This Mean in Practice?**
-### ✅ **1. Queries Run in Java, Without a Database**
+# **What Does This Mean in Practice?**
+#### **1. Queries Run in Java, Without a Database**
 Unlike traditional databases that execute queries using a disk-based engine, Calcite:
 - **Executes directly in memory** using Java’s `Enumerable` API.
 - **Processes data using function-style operations** (like Java Streams).
 
-### ✅ **2. Query Execution is Lazy (Row-by-Row or Batch)**
+#### **2. Query Execution is Lazy (Row-by-Row or Batch)**
 - `Enumerable<Object[]>` **fetches rows lazily**.
 - This prevents loading **the entire dataset into memory at once**.
 
-### ✅ **3. Supports Efficient Query Execution Without JDBC**
+#### **3. Supports Efficient Query Execution Without JDBC**
 - You don’t need a **database engine**—Calcite executes queries **in-memory**.
 - Works well for **structured data in JSON, CSV, or programmatically defined tables**.
 
 ---
 
-## **4️⃣ Example: SQL Query Execution Using `EnumerableRel`**
+# **4️⃣ Example: SQL Query Execution Using `EnumerableRel`**
 Consider this SQL query:
 ```sql
 SELECT name, salary FROM employees WHERE salary > 50000;
@@ -85,7 +91,7 @@ This code **lazily fetches** rows and applies the `WHERE` and `SELECT` filters d
 
 ---
 
-## **5️⃣ How is This Different from a Traditional Database Runtime?**
+# ** How is This Different from a Traditional Database Runtime?**
 | Feature | **Calcite Enumerable Runtime** | **Traditional Database (PostgreSQL, MySQL)** |
 |---------|--------------------------|--------------------------|
 | **Execution Model** | **Java-based in-memory execution** | **Disk-based execution engine** |
@@ -96,13 +102,14 @@ This code **lazily fetches** rows and applies the `WHERE` and `SELECT` filters d
 
 ---
 
-## **6️⃣ When Should You Use Calcite’s Enumerable Runtime?**
-✅ **Best for:**
+# ** When Should You Use Calcite’s Enumerable Runtime?**
+
+**Best for:**
 - **In-memory analytics** on structured data (CSV, JSON, Parquet, Java collections).
 - **Embedding SQL-like query capabilities** inside Java applications.
 - **Querying without a database** (Calcite acts as a SQL engine).
 
-❌ **Not ideal for:**
+**Not ideal for:**
 - Very **large datasets** that don’t fit in memory (because `Enumerable` is in-memory).
 - **Transactional workloads** (Calcite is not an OLTP database).
 
@@ -114,4 +121,3 @@ This code **lazily fetches** rows and applies the `WHERE` and `SELECT` filters d
 ✅ **This makes it ideal for embedded analytics, querying in-memory structures, and working with non-database sources.**  
 ✅ **It does not store data—it only processes structured data when needed.**
 
-Would you like a **real-world benchmark** comparing Calcite’s `Enumerable` runtime vs. Java Streams for query execution? 🚀
