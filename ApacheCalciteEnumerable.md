@@ -56,7 +56,7 @@ Unlike traditional databases that execute queries using a disk-based engine, Cal
 
 ---
 
-# **4️⃣ Example: SQL Query Execution Using `EnumerableRel`**
+# ** Example: SQL Query Execution Using `EnumerableRel`**
 Consider this SQL query:
 ```sql
 SELECT name, salary FROM employees WHERE salary > 50000;
@@ -91,7 +91,7 @@ This code **lazily fetches** rows and applies the `WHERE` and `SELECT` filters d
 
 ---
 
-# ** How is This Different from a Traditional Database Runtime?**
+# **How is This Different from a Traditional Database Runtime?**
 | Feature | **Calcite Enumerable Runtime** | **Traditional Database (PostgreSQL, MySQL)** |
 |---------|--------------------------|--------------------------|
 | **Execution Model** | **Java-based in-memory execution** | **Disk-based execution engine** |
@@ -102,7 +102,7 @@ This code **lazily fetches** rows and applies the `WHERE` and `SELECT` filters d
 
 ---
 
-# ** When Should You Use Calcite’s Enumerable Runtime?**
+# **When Should You Use Calcite’s Enumerable Runtime?**
 
 **Best for:**
 - **In-memory analytics** on structured data (CSV, JSON, Parquet, Java collections).
@@ -115,7 +115,7 @@ This code **lazily fetches** rows and applies the `WHERE` and `SELECT` filters d
 
 ---
 
-## **🚀 Summary**
+## **Summary**
 ✅ **Calcite's runtime is based on `Enumerable`, meaning it executes queries in-memory using Java.**  
 ✅ **It allows SQL-like operations without a database, using function-style execution.**  
 ✅ **This makes it ideal for embedded analytics, querying in-memory structures, and working with non-database sources.**  
