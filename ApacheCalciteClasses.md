@@ -1,3 +1,13 @@
+https://calcite.apache.org/javadocAggregate/index.html
+
+Some Important Classes 
+
+- [org.apache.calcite](https://calcite.apache.org/javadocAggregate/org/apache/calcite/package-summary.html)
+- [org.apache.calcite.adapter.java](https://calcite.apache.org/javadocAggregate/org/apache/calcite/adapter/java/package-summary.html)
+- [org.apache.calcite.schema](https://calcite.apache.org/javadocAggregate/org/apache/calcite/schema/package-summary.html)
+- [org.apache.calcite.linq4j](https://calcite.apache.org/javadocAggregate/org/apache/calcite/linq4j/package-summary.html)
+
+
 ## Frameworks Class
 
 In Apache Calcite, the `Frameworks` class is a utility class that provides methods for creating query planning and execution environments. It is mainly used to configure and create instances of `RelOptPlanner`, `RelOptCluster`, and `RelBuilder`, which are essential components for optimizing and executing relational queries.
