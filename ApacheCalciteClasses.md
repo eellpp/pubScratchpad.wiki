@@ -44,3 +44,19 @@ System.out.println(RelOptUtil.toString(relNode));
 - When you need a **custom relational algebra transformation** with `RelBuilder`.
 
 Let me know if you need more details on how to configure or use specific features! 🚀
+
+## ScannableTable Interface
+
+All Known Implementing Classes:
+...
+- [CsvStreamScannableTable : Table based on a CSV file](https://calcite.apache.org/javadocAggregate/org/apache/calcite/adapter/csv/CsvStreamScannableTable.html), 
+- [GeodeSimpleScannableTable][JdbcTable](https://calcite.apache.org/javadocAggregate/org/apache/calcite/adapter/jdbc/JdbcTable.html), 
+- [JsonScannableTable : Table based on a JSON file](https://calcite.apache.org/javadocAggregate/org/apache/calcite/adapter/file/JsonScannableTable.html), 
+- [KafkaStreamTable](https://calcite.apache.org/javadocAggregate/org/apache/calcite/adapter/kafka/KafkaStreamTable.html), 
+- [ListTransientTable](https://calcite.apache.org/javadocAggregate/org/apache/calcite/schema/impl/ListTransientTable.html), [MazeTable]
+...
+
+This has method scan 
+>> Enumerable<@Nullable Object[]> scan(DataContext root) 
+Returns an enumerator over the rows in this Table. Each row is represented as an array of its column values.
+
