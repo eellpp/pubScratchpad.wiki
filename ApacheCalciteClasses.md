@@ -60,3 +60,6 @@ This has method scan
 >> Enumerable<@Nullable Object[]> scan(DataContext root) 
 Returns an enumerator over the rows in this Table. Each row is represented as an array of its column values.
 
+A custom table can be created using ScannableTable Interface .  
+This table simulates a data source by returning hard-coded rows. In practice, this could wrap an API call, a file reader, or any other non‑JDBC data source.
+
